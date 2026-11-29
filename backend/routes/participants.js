@@ -4,6 +4,8 @@ const router = express.Router();
 const db = require("../database");
 const crypto = require("crypto");
 const { requireAuth } = require("../middleware/auth");
+const PUBLIC_BASE_URL =
+    "https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights";
 
 // Create unique participant link
 router.post("/:studyId/participant-links", requireAuth, (req, res) => {
@@ -44,8 +46,8 @@ router.post("/:studyId/participant-links", requireAuth, (req, res) => {
             createdAt
         );
 
-        const participantLink =
-            `http://localhost:3000/participant/${token}`;
+       const participantLink =
+        `${PUBLIC_BASE_URL}/participant/${token}`;
 
         res.status(201).json({
             success: true,
@@ -116,7 +118,7 @@ router.get("/participant/:token", (req, res) => {
 
         // Send participant to the study proxy
         res.redirect(
-            `/proxy/${study.id}`
+            `${PUBLIC_BASE_URL}/proxy/${study.id}`
         );
 
     } catch (error) {

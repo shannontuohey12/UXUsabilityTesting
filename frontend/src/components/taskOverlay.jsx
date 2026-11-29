@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./../styles/TaskOverlay.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = "https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights";
 
 function TaskOverlay({ tasks = [], studyId, onClose }) {
     const [currentTask, setCurrentTask] = useState(0);
@@ -67,7 +67,7 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
         }
 
         window.location.href =
-            `http://localhost:5173/feedback?studyId=${encodeURIComponent(studyId)}` +
+            `${API_URL}/feedback?studyId=${encodeURIComponent(studyId)}` +
             `&sessionId=${encodeURIComponent(sessionId)}`;
     }
 

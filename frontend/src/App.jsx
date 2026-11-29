@@ -18,8 +18,7 @@ import "./styles/App.css";
 import "./styles/Dashboard.css";
 
 
-
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const PLACEHOLDER_DESCRIPTION =
     "Welcome to your usability study dashboard! Here you can view analytics about how participants are interacting with your website, including task completion rates, feedback comments, click activity, scroll depth, and heatmaps. Use this information to improve the user experience of your site.";
@@ -183,7 +182,7 @@ function App() {
     }, [studyId, isLoggedIn]);
 
     // Show the participant feedback page when the URL is /feedback
-    if (window.location.pathname === "/feedback") {
+    if (window.location.pathname === `${import.meta.env.BASE_URL}feedback`) {
         return <FeedbackPage />;
     }
 

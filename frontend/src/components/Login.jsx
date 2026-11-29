@@ -4,7 +4,7 @@ import FlowerBackground from "./FlowerBackground";
 import "./../styles/Login.css";
 import Navbar from "./Navbar";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function Login({ onLogin, onCreateAccount }) {
     const [email, setEmail] = useState("");
@@ -54,7 +54,7 @@ function Login({ onLogin, onCreateAccount }) {
             return;
         } else if (page === "home") {
             // Return to the homepage.
-            window.location.href = "/";
+            window.location.href = import.meta.env.BASE_URL;
         }
     };
 

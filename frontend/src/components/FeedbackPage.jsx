@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "../styles/FeedbackPage.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function FeedbackPage() {
     const params = new URLSearchParams(window.location.search);
@@ -59,7 +59,7 @@ function FeedbackPage() {
                 <div className="feedback-page-inner">
                     <div className="feedback-brand">
                         <img
-                            src="/RootedInsights.svg"
+                            src={`${import.meta.env.BASE_URL}RootedInsights.svg`}
                             alt="Rooted Insights logo"
                             className="feedback-brand-mark"
                         />
@@ -83,7 +83,7 @@ function FeedbackPage() {
                 <div className="feedback-brand">
                     <img
                         className="feedback-brand-mark"
-                        src="/RootedInsights.svg"
+                        src={`${import.meta.env.BASE_URL}RootedInsights.svg`}
                         alt="Rooted Insights logo"
                     />
                 </div>

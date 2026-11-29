@@ -5,7 +5,7 @@ function Footer({ onCreateStudy, onLogout }) {
             <div className="footer-inner">
                 <div className="footer-brand">
                     <img
-                        src="/RootedInsights.svg"
+                        src={`${import.meta.env.BASE_URL}RootedInsights.svg`}
                         alt="Rooted Insights"
                         className="footer-logo"
                     />

@@ -236,7 +236,7 @@ export default function Home({ onLogin, onCreateAccount }) {
                             <article className="mission-card">
                                 <h3>Our Mission</h3>
                                 <img
-                                    src="[https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85](https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format\&fit=crop\&w=900\&q=85)"
+                                    src="https://images.pexels.com/photos/5257576/pexels-photo-5257576.jpeg"
                                     alt="A team collaborating around a table"
                                 />
                                 <p>
@@ -249,7 +249,7 @@ export default function Home({ onLogin, onCreateAccount }) {
                             <article className="mission-card">
                                 <h3>Our Approach</h3>
                                 <img
-                                    src="[https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85](https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format\&fit=crop\&w=900\&q=85)"
+                                    src="https://images.pexels.com/photos/5831343/pexels-photo-5831343.jpeg"
                                     alt="Team members working together"
                                 />
                                 <p>
@@ -262,7 +262,7 @@ export default function Home({ onLogin, onCreateAccount }) {
                             <article className="mission-card">
                                 <h3>Our Goal</h3>
                                 <img
-                                    src="[https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85](https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format\&fit=crop\&w=900\&q=85)"
+                                    src="https://images.pexels.com/photos/6696830/pexels-photo-6696830.jpeg"
                                     alt="Researchers discussing ideas together"
                                 />
                                 <p>
@@ -360,7 +360,7 @@ export default function Home({ onLogin, onCreateAccount }) {
             {/* FOOTER */}
             <footer className="home-footer">
                 <div className="footer-brand">
-                    <img src="/RootedInsights.svg" alt="Rooted Insights" />
+                    <img src={`${import.meta.env.BASE_URL}RootedInsights.svg`} alt="Rooted Insights" />
                     <p>Grow your design skills and empower users.</p>
                     <a
                         href="#top"

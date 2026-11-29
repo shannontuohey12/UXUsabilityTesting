@@ -1,6 +1,9 @@
 const Database = require("better-sqlite3");
+const path = require("path");
 
-const db = new Database("uxresearch.db");
+const db = new Database(
+    path.join(__dirname, "uxresearch.db")
+);
 
 // Create studies table
 db.exec(`
