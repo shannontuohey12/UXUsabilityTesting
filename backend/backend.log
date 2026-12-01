@@ -1260,3 +1260,412 @@ Session ID: 1f544aae-98f2-4422-a4ce-5ecd9ac22efb
 }
 ==========================
 
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'SCROLL',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39',
+  timestamp: '2026-12-01T17:41:10.804Z',
+  scrollDepth: 50
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'SCROLL',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39',
+  timestamp: '2026-12-01T17:41:14.204Z',
+  scrollDepth: 75
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39',
+  timestamp: '2026-12-01T17:41:18.947Z',
+  element: 'A',
+  text: 'NOTEHOUSE',
+  id: '',
+  className: 'text-2xl font-black text-[var(--primary-color)] flex items-center gap-2',
+  x: 116,
+  y: 32,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+PROXY STUDY ID: 39
+STUDY TARGET URL: https://www.notehouserhythm.com
+REQUESTED URL: https://www.notehouserhythm.com/
+Proxying: https://www.notehouserhythm.com/
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'PAGE_VIEW',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#top',
+  timestamp: '2026-12-01T17:41:19.485Z',
+  screenWidth: 1440,
+  screenHeight: 900,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== SESSION START =====
+Study ID: 39
+Session ID: 1f544aae-98f2-4422-a4ce-5ecd9ac22efb
+=========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#top',
+  timestamp: '2026-12-01T17:41:25.763Z',
+  element: 'A',
+  text: 'Book a Trial Lesson',
+  id: '',
+  className: 'btn bg-gradient-to-r from-[var(--primary-color)] to-[var(--primary-hover)] text-white border-none rounded-full px-8 py-4 h-auto text-lg shadow-xl shadow-purple-500/30 hover:scale-105 transition-transform duration-300 w-full sm:w-auto',
+  x: 392,
+  y: 541,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'SCROLL',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:26.103Z',
+  scrollDepth: 25
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'SCROLL',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:26.220Z',
+  scrollDepth: 50
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'SCROLL',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:26.469Z',
+  scrollDepth: 75
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'TASK_RESULT',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:28.262Z',
+  data: {
+    taskTitle: 'Scroll through the home page',
+    taskInstructions: 'Click on anything you find interesting!',
+    taskIndex: 0,
+    status: 'completed'
+  }
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:28.265Z',
+  element: 'BUTTON',
+  text: 'Completed Task',
+  id: '',
+  className: 'ux-button',
+  x: 635,
+  y: 7569,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:39.430Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS',
+  id: '',
+  className: 'inline-block bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4',
+  x: 434,
+  y: 3652,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:40.064Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS',
+  id: '',
+  className: 'inline-block bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4',
+  x: 431,
+  y: 3652,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:40.230Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS',
+  id: '',
+  className: 'inline-block bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4',
+  x: 431,
+  y: 3652,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:40.380Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS',
+  id: '',
+  className: 'inline-block bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4',
+  x: 431,
+  y: 3652,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:40.580Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS',
+  id: '',
+  className: 'inline-block bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4',
+  x: 431,
+  y: 3652,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:40.914Z',
+  element: 'DIV',
+  text: 'HOW IT WORKS\n' +
+    'Your Musical Journey\n' +
+    '1\n' +
+    'Book a Trial\n' +
+    '\n' +
+    'Schedule a discounted introductory lesson.\n' +
+    '\n' +
+    '2\n' +
+    'Meet Your Teacher\n' +
+    '\n' +
+    'We match you with the perfect instructor.\n' +
+    '\n' +
+    '3\n' +
+    'Start Playing\n' +
+    '\n' +
+    'Dive into weekly lessons and grow.',
+  id: '',
+  className: 'mx-auto max-w-6xl px-4 text-center relative z-10',
+  x: 401,
+  y: 3745,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:41.345Z',
+  element: 'DIV',
+  text: '2',
+  id: '',
+  className: 'w-24 h-24 rounded-[2rem] bg-gradient-to-br from-teal-400 to-teal-500 text-white flex items-center justify-center text-4xl font-black shadow-xl mb-8 border-4 border-white group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300',
+  x: 450,
+  y: 3903,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:42.749Z',
+  element: 'BUTTON',
+  text: 'Completed Task',
+  id: '',
+  className: 'ux-button',
+  x: 644,
+  y: 3713,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'TASK_RESULT',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:42.745Z',
+  data: {
+    taskTitle: 'Find the "How it Works" section on the homepage.',
+    taskInstructions: 'Scroll through the homepage to find it.',
+    taskIndex: 1,
+    status: 'completed'
+  }
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'TASK_RESULT',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:44.062Z',
+  data: {
+    taskTitle: 'Find the "Book a Trial Lesson" section.',
+    taskInstructions: 'Use any method to find it.',
+    taskIndex: 2,
+    status: 'completed'
+  }
+}
+==========================
+
+
+===== EVENT RECEIVED =====
+{
+  studyId: 39,
+  sessionId: '1f544aae-98f2-4422-a4ce-5ecd9ac22efb',
+  type: 'CLICK',
+  url: 'https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/proxy/39?url=https%3A%2F%2Fwww.notehouserhythm.com%2F#contact',
+  timestamp: '2026-12-01T17:41:44.064Z',
+  element: 'BUTTON',
+  text: 'Completed Task',
+  id: '',
+  className: 'ux-button',
+  x: 642,
+  y: 3707,
+  pageWidth: 886,
+  pageHeight: 8644,
+  viewportWidth: 886,
+  viewportHeight: 686
+}
+==========================
+
+PARTICIPANT LINK USED: d7cd9ccf1d7fbd99dc063ead1651d1ec
+STUDY: 39
+PROXY STUDY ID: 39
+STUDY TARGET URL: https://www.notehouserhythm.com
+REQUESTED URL: https://www.notehouserhythm.com
+Proxying: https://www.notehouserhythm.com
