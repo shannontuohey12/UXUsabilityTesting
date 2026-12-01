@@ -239,3 +239,126 @@
         width: 170px;
     }
 }
+
+
+/* DRAGGABLE HEADER */
+#ux-task-overlay .ux-brand {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#ux-task-overlay.ux-dragging .ux-brand {
+    cursor: grabbing;
+}
+
+#ux-task-overlay .ux-logo {
+    pointer-events: none;
+}
+
+/* HEADER BUTTONS */
+#ux-task-overlay .ux-header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+#ux-task-overlay #ux-collapse-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ux-teal-dark);
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#ux-task-overlay #ux-collapse-overlay:hover {
+    background: #e2f0e9;
+}
+
+/* COLLAPSED OVERLAY */
+#ux-task-overlay.ux-collapsed {
+    width: 290px;
+    max-width: calc(100vw - 20px);
+    max-height: none;
+    overflow: hidden;
+    padding: 8px 10px;
+    border-radius: 14px;
+}
+
+#ux-task-overlay.ux-collapsed .ux-brand {
+    gap: 8px;
+    padding: 3px 4px;
+    margin: 0;
+}
+
+
+
+
+
+#ux-task-overlay.ux-dragging {
+    user-select: none;
+}
+
+/* BUTTON ACCESSIBILITY */
+#ux-task-overlay #ux-collapse-overlay:focus-visible {
+    outline: 3px solid var(--ux-sage);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    #ux-task-overlay.ux-collapsed {
+        width: 270px;
+        max-width: calc(100vw - 20px);
+    }
+
+    #ux-task-overlay.ux-collapsed .ux-logo {
+        width: 105px;
+    }
+}
+/* COLLAPSED OVERLAY */
+#ux-task-overlay.ux-collapsed {
+    width: 342px;
+    max-width: calc(100vw - 40px);
+    max-height: none;
+    overflow: hidden;
+    padding: 12px;
+    border-radius: 17px;
+}
+
+/* KEEP HEADER THE SAME SIZE */
+#ux-task-overlay.ux-collapsed .ux-brand {
+    gap: 10px;
+    padding: 5px 8px 12px;
+    margin-bottom: 9px;
+}
+
+/* KEEP LOGO THE SAME SIZE */
+#ux-task-overlay.ux-collapsed .ux-logo {
+    width: 185px;
+    max-width: calc(100% - 35px);
+    max-height: 43px;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    #ux-task-overlay.ux-collapsed {
+        width: calc(100vw - 20px);
+        max-width: none;
+        padding: 12px;
+    }
+
+    #ux-task-overlay.ux-collapsed .ux-logo {
+        width: 170px;
+    }
+}

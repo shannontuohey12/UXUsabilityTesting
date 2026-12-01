@@ -1,16 +1,76 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./../styles/TaskOverlay.css";
 
-const API_URL = "https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights";
+const API_URL =
+    "https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights";
 
 function TaskOverlay({ tasks = [], studyId, onClose }) {
     const [currentTask, setCurrentTask] = useState(0);
     const [saving, setSaving] = useState(false);
+    const [collapsed, setCollapsed] = useState(false);
+    const [position, setPosition] = useState(null);
+    const [dragging, setDragging] = useState(false);
+
+    const overlayRef = useRef(null);
+    const dragOffset = useRef({ x: 0, y: 0 });
 
     const sessionId = sessionStorage.getItem(
         `trackerSessionId_${studyId}`
     );
+
+    function handlePointerDown(event) {
+        // Don't start dragging when clicking either header button.
+        if (event.target.closest("button")) return;
+
+        const rect = overlayRef.current.getBoundingClientRect();
+
+        dragOffset.current = {
+            x: event.clientX - rect.left,
+            y: event.clientY - rect.top
+        };
+
+        setPosition({
+            left: rect.left,
+            top: rect.top
+        });
+
+        setDragging(true);
+        event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    function handlePointerMove(event) {
+        if (!dragging || !overlayRef.current) return;
+
+        const width = overlayRef.current.offsetWidth;
+        const height = overlayRef.current.offsetHeight;
+
+        const left = Math.max(
+            0,
+            Math.min(
+                event.clientX - dragOffset.current.x,
+                window.innerWidth - width
+            )
+        );
+
+        const top = Math.max(
+            0,
+            Math.min(
+                event.clientY - dragOffset.current.y,
+                window.innerHeight - height
+            )
+        );
+
+        setPosition({ left, top });
+    }
+
+    function handlePointerUp(event) {
+        setDragging(false);
+
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+    }
 
     async function recordTaskResult(task, status) {
         if (!studyId || !sessionId) {
@@ -56,13 +116,15 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
 
         await recordTaskResult(task, status);
 
-        setCurrentTask((previous) => previous + 1);
+        setCurrentTask(previous => previous + 1);
         setSaving(false);
     }
 
     function handleFeedback() {
         if (!studyId || !sessionId) {
-            alert("We couldn't identify your testing session. Please refresh the page.");
+            alert(
+                "We couldn't identify your testing session. Please refresh the page."
+            );
             return;
         }
 
@@ -71,53 +133,37 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
             `&sessionId=${encodeURIComponent(sessionId)}`;
     }
 
-    if (currentTask >= tasks.length) {
-        return (
-            <div id="ux-task-overlay">
-                <div className="ux-brand">
-                    <img
-                        className="ux-logo"
-                        src={`${API_URL}/assets/RootedInsights.svg`}
-                        alt="Rooted Insights"
-                    />
-                    <button
-                        id="ux-close-overlay"
-                        onClick={onClose}
-                        aria-label="Close task instructions"
-                    >
-                        ⌃
-                    </button>
-                </div>
+    const isComplete = currentTask >= tasks.length;
 
-                <div className="ux-complete">
-                    <h2>All done!</h2>
-                    <p>
-                        Thank you for helping us grow! You have reached
-                        the end of tasks. Your feedback makes websites
-                        easier to use.
-                    </p>
-
-                    <button
-                        className="ux-button"
-                        onClick={handleFeedback}
-                    >
-                        Share My Feedback
-                    </button>
-                </div>
-
-                <p className="ux-footer">Powered by Rooted Insights</p>
-            </div>
-        );
-    }
-
-    const task = tasks[currentTask];
     const progress = tasks.length
         ? (currentTask / tasks.length) * 100
         : 0;
 
     return (
-        <div id="ux-task-overlay">
-            <div className="ux-brand">
+        <div
+            id="ux-task-overlay"
+            ref={overlayRef}
+            className={`
+                ${collapsed ? "ux-collapsed" : ""}
+                ${dragging ? "ux-dragging" : ""}
+            `}
+            style={
+                position
+                    ? {
+                        left: `${position.left}px`,
+                        top: `${position.top}px`,
+                        right: "auto"
+                    }
+                    : {}
+            }
+        >
+            <div
+                className="ux-brand"
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+            >
                 <img
                     className="ux-logo"
                     src={`${API_URL}/assets/RootedInsights.svg`}
@@ -125,60 +171,101 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
                 />
 
                 <button
-                    id="ux-close-overlay"
-                    onClick={onClose}
-                    aria-label="Close task instructions"
-                    title="Close task instructions"
+                    id="ux-collapse-overlay"
+                    onClick={() => setCollapsed(previous => !previous)}
+                    aria-label={
+                        collapsed
+                            ? "Expand task instructions"
+                            : "Minimize task instructions"
+                    }
+                    title={collapsed ? "Expand" : "Minimize"}
                 >
-                    ⌃
+                    {collapsed ? "+" : "−"}
                 </button>
             </div>
 
-            <p className="ux-intro">
-                Thank you for participating in this usability study!
-                Please complete each task below as naturally as you can.
-                If you cannot figure out how to complete a task, you can
-                skip the task.
-            </p>
+            {!collapsed && (
+                <>
+                    {isComplete ? (
+                        <div className="ux-complete">
+                            <h2>All done!</h2>
 
-            <div className="ux-task-panel">
-                <div id="ux-progress">
-                    <span>Task {currentTask + 1} of {tasks.length}</span>
-                    <span>{Math.round(progress)}%</span>
-                </div>
+                            <p>
+                                Thank you for helping us grow! You have reached
+                                the end of tasks. Your feedback makes websites
+                                easier to use.
+                            </p>
 
-                <div className="ux-progress-track">
-                    <div
-                        className="ux-progress-fill"
-                        style={{ width: `${progress}%` }}
-                    />
-                </div>
+                            <button
+                                className="ux-button"
+                                onClick={handleFeedback}
+                            >
+                                Share My Feedback
+                            </button>
+                        </div>
+                    ) : (
+                        <>
+                            <p className="ux-intro">
+                                Thank you for participating in this usability
+                                study! Please complete each task below as
+                                naturally as you can. If you cannot figure out
+                                how to complete a task, you can skip the task.
+                            </p>
 
-                <div className="ux-task">
-                    <strong>{task.title || "Untitled task"}</strong>
-                    <p>{task.instructions || ""}</p>
+                            <div className="ux-task-panel">
+                                <div id="ux-progress">
+                                    <span>
+                                        Task {currentTask + 1} of {tasks.length}
+                                    </span>
 
-                    <div className="ux-task-buttons">
-                        <button
-                            className="ux-button"
-                            onClick={() => handleTask("completed")}
-                            disabled={saving}
-                        >
-                            Completed Task
-                        </button>
+                                    <span>
+                                        {Math.round(progress)}%
+                                    </span>
+                                </div>
 
-                        <button
-                            className="ux-button ux-secondary-button"
-                            onClick={() => handleTask("skipped")}
-                            disabled={saving}
-                        >
-                            Skip Task
-                        </button>
-                    </div>
-                </div>
-            </div>
+                                <div className="ux-progress-track">
+                                    <div
+                                        className="ux-progress-fill"
+                                        style={{ width: `${progress}%` }}
+                                    />
+                                </div>
 
-            <p className="ux-footer">Powered by Rooted Insights</p>
+                                <div className="ux-task">
+                                    <strong>
+                                        {tasks[currentTask].title || "Untitled task"}
+                                    </strong>
+
+                                    <p>
+                                        {tasks[currentTask].instructions || ""}
+                                    </p>
+
+                                    <div className="ux-task-buttons">
+                                        <button
+                                            className="ux-button"
+                                            onClick={() => handleTask("completed")}
+                                            disabled={saving}
+                                        >
+                                            Completed Task
+                                        </button>
+
+                                        <button
+                                            className="ux-button ux-secondary-button"
+                                            onClick={() => handleTask("skipped")}
+                                            disabled={saving}
+                                        >
+                                            Skip Task
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    )}
+
+                    <p className="ux-footer">
+                        Powered by Rooted Insights
+                    </p>
+                </>
+            )}
         </div>
     );
 }

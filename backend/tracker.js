@@ -17,8 +17,12 @@
     const currentScript =
         document.currentScript;
 
-    const backendUrl = currentScript
-        ? new URL(currentScript.src).origin
+    const scriptUrl = currentScript
+    ? new URL(currentScript.src)
+    : null;
+
+    const backendUrl = scriptUrl
+        ? `${scriptUrl.origin}${scriptUrl.pathname.replace(/\/tracker\.js$/, "")}`
         : window.location.origin;
 
     const scriptParams = currentScript
