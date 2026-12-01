@@ -227,7 +227,10 @@
 
                     pageHeight:
                         document.documentElement
-                            .scrollHeight
+                            .scrollHeight, 
+
+                    viewportWidth: window.innerWidth,
+                    viewportHeight: window.innerHeight
 
                 }
             );
