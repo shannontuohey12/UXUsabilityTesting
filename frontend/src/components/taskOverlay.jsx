@@ -5,14 +5,39 @@ import "./../styles/TaskOverlay.css";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function TaskOverlay({ tasks = [], studyId, onClose }) {
-    const [currentTask, setCurrentTask] = useState(0);
-    const [saving, setSaving] = useState(false);
 
     const sessionId = sessionStorage.getItem(
         `trackerSessionId_${studyId}`
     );
 
-    async function recordTaskResult(task, status) {
+    // Give each participant session its own saved task progress
+    const storageKey = `uxTaskProgress_${studyId}_${sessionId}`;
+
+    console.log("OVERLAY STORAGE KEY:", storageKey);
+    console.log("EXISTING PROGRESS:", sessionStorage.getItem(storageKey));
+
+    // Restore progress when the overlay loads again
+    const [currentTask, setCurrentTask] = useState(() => {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+            return saved ? JSON.parse(saved).currentTask || 0 : 0;
+        } catch {
+            return 0;
+        }
+    });
+
+    const [completedTasks, setCompletedTasks] = useState(() => {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+            return saved ? JSON.parse(saved).completedTasks || [] : [];
+        } catch {
+            return [];
+        }
+    });
+
+    const [saving, setSaving] = useState(false);
+
+    async function recordTaskResult(task, status, taskIndex) {
         if (!studyId || !sessionId) {
             console.error("Missing study or session ID.");
             return;
@@ -33,7 +58,7 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
                     data: {
                         taskTitle: task.title,
                         taskInstructions: task.instructions,
-                        taskIndex: currentTask,
+                        taskIndex,
                         status
                     }
                 })
@@ -48,15 +73,45 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
     }
 
     async function handleTask(status) {
+        console.log("HANDLE TASK FIRED:", status);
         if (saving) return;
 
         setSaving(true);
 
         const task = tasks[currentTask];
+        const taskIndex = currentTask;
 
-        await recordTaskResult(task, status);
+        const updatedCompletedTasks = [
+            ...completedTasks,
+            {
+                taskIndex,
+                status
+            }
+        ];
 
-        setCurrentTask((previous) => previous + 1);
+        const nextTask = currentTask + 1;
+
+        // Save progress before moving forward
+        const progress = {
+            currentTask: nextTask,
+            completedTasks: updatedCompletedTasks
+        };
+        console.log("SAVING TASK PROGRESS");
+        console.log("Storage key:", storageKey);
+        console.log("Progress:", progress);
+
+        sessionStorage.setItem(
+            storageKey,
+            JSON.stringify(progress)
+        );
+
+        console.log("SAVED VALUE:", sessionStorage.getItem(storageKey)); 
+
+        setCompletedTasks(updatedCompletedTasks);
+        setCurrentTask(nextTask);
+
+        await recordTaskResult(task, status, taskIndex);
+
         setSaving(false);
     }
 
@@ -111,6 +166,7 @@ function TaskOverlay({ tasks = [], studyId, onClose }) {
     }
 
     const task = tasks[currentTask];
+
     const progress = tasks.length
         ? (currentTask / tasks.length) * 100
         : 0;

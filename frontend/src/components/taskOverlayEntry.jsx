@@ -1,6 +1,31 @@
 
 import { createRoot } from "react-dom/client";
 import TaskOverlay from "./taskOverlay";
+function waitForSessionId(studyId) {
+    return new Promise((resolve, reject) => {
+        const startTime = Date.now();
+
+        const checkSession = () => {
+            const sessionId = sessionStorage.getItem(
+                `trackerSessionId_${studyId}`
+            );
+
+            if (sessionId) {
+                resolve(sessionId);
+                return;
+            }
+
+            if (Date.now() - startTime > 10000) {
+                reject(new Error("Participant session was not initialized."));
+                return;
+            }
+
+            setTimeout(checkSession, 100);
+        };
+
+        checkSession();
+    });
+}
 
 (async function initializeTaskOverlay() {
     if (window.__uxTaskOverlayLoaded) return;
@@ -33,7 +58,9 @@ import TaskOverlay from "./taskOverlay";
             window.__uxTaskOverlayLoaded = false;
             return;
         }
-
+        const sessionId = await waitForSessionId(studyId);
+        console.log("Overlay initialized with session:", sessionId);
+        
         // Create the overlay container
         const container = document.createElement("div");
         container.id = "ux-task-overlay-root";
