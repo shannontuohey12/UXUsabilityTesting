@@ -26,7 +26,7 @@ function Navbar({
                 aria-label="Rooted Insights home"
             >
                 <img
-                    src="/RootedInsights.svg"
+                    src={`${import.meta.env.BASE_URL}RootedInsights.svg`}
                     alt="Rooted Insights"
                     className={isHomeStyle ? "" : "site-navbar-logo"}
                 />

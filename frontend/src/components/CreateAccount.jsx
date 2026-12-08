@@ -4,7 +4,7 @@ import FlowerBackground from "./FlowerBackground";
 import "./../styles/CreateAccount.css";
 import Navbar from "./Navbar";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function CreateAccount({ onLoginPage, onAccountCreated }) {
     const [name, setName] = useState("");
@@ -76,7 +76,7 @@ function CreateAccount({ onLoginPage, onAccountCreated }) {
             // Already on the create account page.
             return;
         } else if (page === "home") {
-            window.location.href = "/";
+            window.location.href = import.meta.env.BASE_URL;
         }
     };
 

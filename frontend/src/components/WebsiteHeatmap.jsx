@@ -1,4 +1,16 @@
 function WebsiteHeatmap({ analytics, heatmapData, apiUrl }) {
+
+    console.table(
+    heatmapData?.slice(0, 10).map(point => ({
+        x: point.x,
+        y: point.y,
+        pageWidth: point.pageWidth,
+        pageHeight: point.pageHeight,
+        calculatedTop: ((point.y / point.pageHeight) * 100).toFixed(2) + "%",
+        calculatedLeft: ((point.x / point.pageWidth) * 100).toFixed(2) + "%"
+    }))
+);
+
     return (
         <section className="panel panel-filled">
             <h2>Website Heatmap</h2>
@@ -24,8 +36,11 @@ function WebsiteHeatmap({ analytics, heatmapData, apiUrl }) {
                         {heatmapData.map((point, index) => {
                             const pageWidth = point.pageWidth || 1440;
                             const pageHeight = point.pageHeight || 900;
+
                             const x = (point.x / pageWidth) * 100;
                             const y = (point.y / pageHeight) * 100;
+
+                            
 
                             return (
                                 <div

@@ -27,6 +27,8 @@ function waitForSessionId(studyId) {
     });
 }
 
+const API_BASE_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 (async function initializeTaskOverlay() {
     if (window.__uxTaskOverlayLoaded) return;
 
@@ -44,7 +46,7 @@ function waitForSessionId(studyId) {
     try {
         // Get tasks from the backend
         const response = await fetch(
-            `/api/studies/${encodeURIComponent(studyId)}/tasks`
+            `${API_BASE_URL}/api/studies/${encodeURIComponent(studyId)}/tasks`
         );
 
         if (!response.ok) {

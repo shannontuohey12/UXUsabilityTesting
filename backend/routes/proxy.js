@@ -5,6 +5,11 @@ const path = require("path");
 const fs = require("fs");
 
 const db = require("../database");
+const PUBLIC_BASE_URL =
+    "https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights";
+
+const PUBLIC_BASE_PATH =
+    "/students/tuoheys1/rootedinsights";
 
 // PROXY ROUTE
 router.get("/:studyId", async (req, res) => {
@@ -49,7 +54,7 @@ router.get("/:studyId", async (req, res) => {
 
         // REWRITE LINKS
         const targetOrigin = new URL(study.target_url).origin;
-        const proxyBase = `/proxy/${studyId}`;
+        const proxyBase = `${PUBLIC_BASE_PATH}/proxy/${studyId}`;
 
         html = html.replace(
             /href=["']([^"']+)["']/gi,
@@ -101,7 +106,7 @@ router.get("/:studyId", async (req, res) => {
         
         // INJECT TRACKER
         const trackerUrl =
-            `${req.protocol}://${req.get("host")}/tracker.js?uxStudyId=${studyId}`;
+            `${PUBLIC_BASE_URL}/tracker.js?uxStudyId=${studyId}`;
 
         const trackerScript = `
             <script src="${trackerUrl}"></script>
@@ -117,9 +122,10 @@ router.get("/:studyId", async (req, res) => {
             .find(file => file.startsWith("taskOverlay") && file.endsWith(".css"));
 
         const overlayScript = `
-            <link rel="stylesheet" href="/task-overlay/${cssFile}">
-            <script type="module" src="/task-overlay/taskOverlay.js"></script>        `;
-
+            <link rel="stylesheet" href="${PUBLIC_BASE_PATH}/task-overlay/${cssFile}">
+            <script type="module" src="${PUBLIC_BASE_PATH}/task-overlay/taskOverlay.js"></script>
+        `;
+        
         // INJECT BOTH SCRIPTS
         if (html.includes("</head>")) {
             html = html.replace(

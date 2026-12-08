@@ -35,7 +35,7 @@ app.use(
     )
 );
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors());
@@ -51,20 +51,25 @@ app.use("/api", eventsRoutes);
 app.use("/api/studies", analyticsRoutes);
 app.use("/proxy", proxyRoutes);
 app.use("/api/auth", authRoutes);
-// Test route
-app.get("/", (req, res) => {
-    res.send("UX Research Platform backend is running!");
-});
 
-
-
+ // Serve tracker.js
 app.get("/tracker.js", (req, res) => {
     res.sendFile(
         path.join(__dirname, "tracker.js")
     );
 });
 
+// Serve React frontend files
+app.use(express.static(
+    path.join(__dirname, "../frontend/dist")
+));
 
+// React frontend fallback
+app.get("/{*splat}", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "../frontend/dist/index.html")
+    );
+});
 
 // Start server
 app.listen(PORT, () => {

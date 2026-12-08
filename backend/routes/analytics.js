@@ -132,6 +132,8 @@ router.get("/:id/analytics", requireAuth, (req, res) => {
                 heatmapData.push({
                     x: data.x,
                     y: data.y,
+                    pageWidth: data.pageWidth,
+                    pageHeight: data.pageHeight,
                     url: event.url
                 });
             }
