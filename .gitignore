@@ -1,0 +1,5 @@
+backend/uxresearch.db
+backend/uxresearch.db-shm
+backend/uxresearch.db-wal
+backend/backend.log
+backend/screenshots/
