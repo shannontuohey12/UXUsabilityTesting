@@ -32,7 +32,7 @@ While participants are using the URL provided by the researcher, certain informa
 
 ### Technical Architecture 
 
-![System Architecture Diagram](images/SystemArch.jpeg)
+![System Architecture Diagram](images/SystemArch.png)
 #### Database
 SQLite, a relational database, will be used to store information. Entities include:
 - Researchers
