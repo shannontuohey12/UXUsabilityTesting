@@ -77,5 +77,12 @@ https://www.audioeye.com/lp/ada-web-compliance/?kw=ada%20website%20compliance%20
 https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1
 
 
+### Final Progress Updates
+For the remaining weeks of the semester, I shifted my focus to the UX/UI Design of Rooted Insights. As Rooted Insights is an application focused on making websites more usable, I wanted to ensure that Rooted Insights had its own brand identity, design system, and guidelines. I decided to use Figma, an industry-standard design program, to design the screens of Rooted Insights.
 
-What should I add next? focus on improving what i currently have or add another feature like the forumn ?
+![Image of Figma Screens](images/Typography.png)
+![Image of Figma Screens](images/Colors.png)
+![Image of Figma Screens](images/Landing.png)
+
+
+

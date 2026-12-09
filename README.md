@@ -1,6 +1,6 @@
 # UX Research & Usability Testing Platform
 ### Project Overview 
-I propose to develop a full-stack web application that allows UX designers, researchers, and developers to conduct usability studies on websites and analyze participant behavior. The platform will allow a researcher to create a study, provide a website URL, define tasks for participants to complete, distribute a unique testing link, and collect interaction data throughout the study. Researchers will then be able to view the collected data through an analytics dashboard designed to identify usability problems and patterns in user behavior.
+Rooted Insights is a web application that helps UX designers, researchers, and developers test websites and understand how people use them. Researchers can create studies by adding a website URL, setting tasks for participants, and sharing a unique testing link. The platform then collects participant interactions and displays the results in an analytics dashboard, helping researchers identify usability issues and understand user behavior.
 
 The goal of this project is to combine software engineering, usability testing, and accessibility design – three of my main passions. As an aspiring UX Designer/Researcher, I wanted to create something that I could imagine myself using and helping out in the design process. 
 
@@ -16,8 +16,7 @@ Researchers can
 - Generate a unique URL for participants
 - Monitor study participation
 - View summary of usability data 
-- View specific user sessions
-- Compare results
+- Compare results of tasks
 
 Participants can
 - Access unique URL to test website
@@ -26,34 +25,34 @@ Participants can
 
 While participants are using the URL provided by the researcher, certain information will be tracked such as:
 - Number of clicks
-- Time spent on page/ session duration
-- Rage clicks
+- Scroll data
+- Page view data
 - Task completion or abandonment 
 - Participant responses to post-task questions/feedback
 
 ### Technical Architecture 
-I will use a MVC (Model-View-Controller) architecture for this application.
 
-![System Architecture Diagram](images/UXSystemArchitectureDiagram.jpeg)
-#### Model - Database
-MySQL, a relational database, will be used to store information. Entities include:
-- Researcher
-- Participant
-- Session
-- Study
-- Event
-- Task
-- TaskAttempt
+![System Architecture Diagram](images/SystemArch.jpeg)
+#### Database
+SQLite, a relational database, will be used to store information. Entities include:
+- Researchers
+- Participant_Links
+- Sessions
+- Studies
+- Events
+- Feedback
+- Study_Tasks
+- Researcher_Sessions
 
-#### View - Frontend
+#### Frontend
 The frontend will provide separate dashboards for Researchers and Participants. For researchers, they will have a more data-driven dashboard where they can view analytics regarding their tests. There will be a section to create a new test as well. 
 For participants, they will have a simple interface with tasks displayed and the embedded website to test. They will also have a feedback section for any written responses. 
 - HTML/CSS/JavaScript
-- React 
+- React & Vite
 - Figma to design screens
   
-#### Controller - Backend
-The backend will be developed using JavaScript, Node.js, and Express.js. The Express server will receive requests from the frontend, process the logic, communicate with the database, and return the requested information to the frontend.
+#### Backend
+The backend is developed using JavaScript, Node.js, and Express.js. The Express server receives requests from the frontend, processes the logic, communicates with the database, and returns the requested information to the frontend.
 The backend will be responsible for:
 - Authentication and authorization
 - Study management
@@ -63,9 +62,6 @@ The backend will be responsible for:
 - Data processing
 - Analytics calculations
 - Communication with the database
-
-### Entity Relationship Diagram (ERD)
-![Entity Relationship Diagram](images/UXApp.jpeg)
 
 ### Stack
 | Layer                 | Technology                                  |
@@ -81,3 +77,7 @@ The backend will be responsible for:
 | Authentication        | bcrypt + session tokens                     |
 | Analytics             | Node.js/Express + React/Recharts            |
 | Development           | VS Code, GitHub                             |
+
+### Presentation Materials - Tri Fold
+
+![Rooted Insights Tri Fold Poster](images/RootedInsightsPoster.jpeg)
