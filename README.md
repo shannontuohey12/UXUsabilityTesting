@@ -1,4 +1,5 @@
 # UX Research & Usability Testing Platform
+View hosted site: https://hydra.newpaltz.edu/students/tuoheys1/rootedinsights/
 ### Project Overview 
 Rooted Insights is a web application that helps UX designers, researchers, and developers test websites and understand how people use them. Researchers can create studies by adding a website URL, setting tasks for participants, and sharing a unique testing link. The platform then collects participant interactions and displays the results in an analytics dashboard, helping researchers identify usability issues and understand user behavior.
 
